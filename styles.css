@@ -1,0 +1,4073 @@
+/* ==========================================================================
+   Portfólio Alanis — Volkswagen Deep Blue Default Theme
+   Always-Active Bip! • Fuscas • Boxer Engine • Scroll-Driven Gears & Parts
+   ========================================================================== */
+
+:root {
+  /* Dynamic Scroll-Driven Animation Variables (updated by script.js) */
+  --scroll-deg: 0deg;
+  --engine-cycle: 0.72s;
+
+  /* Official Volkswagen Blue Palette (Fixed Default Theme) */
+  --vw-deep-blue: #001E50;
+  --vw-midnight: #001233;
+  --vw-navy: #001A47;
+  --vw-royal: #003580;
+  --vw-electric: #00B0F0;
+  --vw-led: #38BDF8;
+  --vw-ice: #BAE6FD;
+  --vw-chrome: #94B2D8;
+
+  /* Core Surfaces & Typography */
+  --bg-primary: #001438;
+  --bg-alt: #001B4A;
+  --surface: #05255E;
+  --surface-elevated: #082E70;
+  --surface-subtle: #041F50;
+  --surface-tint: rgba(56, 189, 248, 0.12);
+
+  --text-primary: #F4F8FF;
+  --text-secondary: #BDD3F2;
+  --text-muted: #93B1DA;
+
+  --border-subtle: rgba(125, 211, 252, 0.2);
+  --border-strong: rgba(125, 211, 252, 0.36);
+
+  --accent: #38BDF8;
+  --accent-strong: #7DD3FC;
+  --accent-tech: #00B0F0;
+  --accent-soft: rgba(0, 176, 240, 0.16);
+  --accent-border: rgba(56, 189, 248, 0.42);
+
+  --btn-primary-bg: #38BDF8;
+  --btn-primary-hover: #7DD3FC;
+  --btn-primary-text: #001438;
+
+  --header-bg: rgba(0, 18, 51, 0.9);
+  --backdrop-bg: rgba(0, 10, 28, 0.78);
+  --grid-line: rgba(56, 189, 248, 0.065);
+
+  --road-asphalt: #000F2B;
+  --road-dash: rgba(56, 189, 248, 0.42);
+  --road-edge: rgba(56, 189, 248, 0.28);
+
+  /* Fusca Default Colors (Inherited through SVG <use>) */
+  --fusca-body-color: #0088E8;
+  --fusca-fender-color: #00B0F0;
+  --fusca-window-color: #E0F2FE;
+  --fusca-chrome-color: #E2E8F0;
+  --fusca-tire-color: #020817;
+  --fusca-rim-color: #E2E8F0;
+  --fusca-hub-color: #001E50;
+  --fusca-beam-opacity: 0.62;
+  --fusca-beam-color: #BAE6FD;
+  --fusca-puff-color: rgba(186, 230, 253, 0.45);
+
+  --shadow-sm: 0 4px 14px rgba(0, 10, 30, 0.32);
+  --shadow-md: 0 16px 38px -12px rgba(0, 8, 24, 0.56);
+  --shadow-lg: 0 26px 58px -16px rgba(0, 6, 20, 0.72);
+
+  /* Typography */
+  --font-display: 'Outfit', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Layout & Radii */
+  --container-max: 1180px;
+  --header-height: 70px;
+  --header-total: 88px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ==========================================================================
+   Reset & Base
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-total) + 18px);
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  padding-top: var(--header-total);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--text-primary);
+  background-color: var(--bg-primary);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body.nav-open,
+body.gate-open {
+  overflow: hidden;
+}
+
+h1, h2, h3, h4 {
+  margin: 0;
+  font-family: var(--font-display);
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+  line-height: 1.18;
+}
+
+p {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul, ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+svg {
+  display: block;
+  flex-shrink: 0;
+}
+
+.svg-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--vw-led);
+  outline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 220;
+  padding: 10px 16px;
+  background: var(--vw-led);
+  color: var(--vw-midnight);
+  border-radius: var(--radius-pill);
+  font-weight: 700;
+  font-size: 0.875rem;
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+/* ==========================================================================
+   Welcome / Login-Style Personalized Entry Gate (VW Blue Cockpit)
+   ========================================================================== */
+
+.welcome-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 20px 108px;
+  background:
+    radial-gradient(ellipse 75% 60% at 75% 15%, rgba(0, 176, 240, 0.24), transparent 60%),
+    radial-gradient(ellipse 65% 55% at 15% 80%, rgba(0, 91, 181, 0.3), transparent 60%),
+    rgba(0, 14, 38, 0.96);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  overflow-y: auto;
+  opacity: 1;
+  transition: opacity 0.38s var(--ease-out), visibility 0.38s ease;
+}
+
+.welcome-gate.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.gate-bg-gears {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.gate-speed-lines span {
+  position: absolute;
+  left: -220px;
+  height: 2px;
+  width: 170px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.55), #BAE6FD, transparent);
+  animation: speed-streak 3.6s linear infinite;
+}
+
+.gate-speed-lines span:nth-child(1) { top: 14%; animation-duration: 3.1s; }
+.gate-speed-lines span:nth-child(2) { top: 38%; width: 220px; animation-duration: 4s; animation-delay: 1s; }
+.gate-speed-lines span:nth-child(3) { top: 60%; width: 150px; animation-duration: 2.8s; animation-delay: 0.6s; }
+.gate-speed-lines span:nth-child(4) { top: 76%; width: 200px; animation-duration: 3.7s; animation-delay: 1.8s; }
+
+.gate-wheel,
+.gate-sparkplug {
+  position: absolute;
+  color: rgba(56, 189, 248, 0.14);
+}
+
+.gate-wheel-1 {
+  width: 168px;
+  height: 168px;
+  top: 32px;
+  left: -46px;
+  color: rgba(0, 176, 240, 0.13);
+  animation: wheel-spin 12s linear infinite;
+}
+
+.gate-wheel-2 {
+  width: 144px;
+  height: 144px;
+  bottom: 108px;
+  right: -34px;
+  color: rgba(56, 189, 248, 0.13);
+  animation: wheel-spin 10s linear infinite reverse;
+}
+
+.gate-sparkplug {
+  width: 54px;
+  height: 70px;
+  top: 44%;
+  left: 5%;
+  color: rgba(125, 211, 252, 0.16);
+  animation: part-float 3.6s ease-in-out infinite alternate;
+}
+
+.gate-bg-engine {
+  position: absolute;
+  width: clamp(140px, 24vw, 240px);
+  height: auto;
+  bottom: 98px;
+  left: 3%;
+  opacity: 0.2;
+  display: block;
+}
+
+.gate-stage {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 488px;
+}
+
+.gate-card {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: 28px 24px 0;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(165deg, #072C6E 0%, #031942 100%);
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 32px 70px -18px rgba(0, 5, 18, 0.85), 0 0 0 1px rgba(56, 189, 248, 0.16);
+  overflow: hidden;
+  transform: translateY(0) scale(1);
+  transition: transform 0.38s var(--ease-out), opacity 0.38s ease;
+}
+
+.welcome-gate.is-hidden .gate-card {
+  transform: translateY(16px) scale(0.97);
+}
+
+.gate-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 4px;
+}
+
+.gate-emblem {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #0047A8, #00B0F0);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+  border: 2px solid rgba(56, 189, 248, 0.7);
+  box-shadow: 0 0 22px rgba(0, 176, 240, 0.48);
+}
+
+.gate-avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  display: block;
+}
+
+.gate-kicker {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--vw-led);
+}
+
+.gate-title {
+  margin-top: 3px;
+  font-size: clamp(1.32rem, 3.6vw, 1.62rem);
+  font-weight: 800;
+  line-height: 1.18;
+  color: #FFFFFF;
+}
+
+.gate-subtitle {
+  margin-top: 14px;
+  font-size: 0.93rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.gate-form {
+  margin-top: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.gate-fields {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field-group label {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--vw-ice);
+}
+
+.field-group input {
+  width: 100%;
+  height: 48px;
+  padding: 0 15px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background-color: rgba(0, 16, 46, 0.85);
+  color: #FFFFFF;
+  font-family: var(--font-sans);
+  font-size: 0.98rem;
+  font-weight: 500;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.field-group input::placeholder {
+  color: rgba(147, 177, 218, 0.65);
+}
+
+.field-group input:focus {
+  outline: none;
+  border-color: var(--vw-led);
+  background-color: rgba(0, 20, 56, 0.95);
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.24);
+}
+
+.field-group input.is-invalid {
+  border-color: #FB7185;
+  box-shadow: 0 0 0 3px rgba(251, 113, 133, 0.22);
+}
+
+.gate-error {
+  margin: -4px 0 0;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: #FDA4AF;
+}
+
+.gate-submit {
+  width: 100%;
+  margin-top: 2px;
+}
+
+.gate-road {
+  position: relative;
+  height: 44px;
+  margin: 24px -26px 0;
+  background: linear-gradient(180deg, transparent 0%, transparent 38%, #000F2B 38%, #000F2B 100%);
+  border-top: 1px solid rgba(56, 189, 248, 0.16);
+  overflow: hidden;
+}
+
+.gate-road-lane {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 9px;
+  height: 2px;
+  background-image: repeating-linear-gradient(90deg, rgba(56, 189, 248, 0.42) 0 18px, transparent 18px 36px);
+  background-size: 36px 2px;
+  animation: road-scroll 0.9s linear infinite;
+}
+
+.gate-fusca {
+  position: absolute;
+  bottom: 4px;
+  left: 0;
+  width: 78px;
+  height: 31px;
+  animation: gate-drive 5.8s linear infinite;
+}
+
+.gate-fusca-2 {
+  width: 66px;
+  height: 26px;
+  bottom: 10px;
+  opacity: 0.88;
+  animation: gate-drive 8.4s linear infinite;
+  animation-delay: -3.2s;
+}
+
+.gate-fusca .fusca-graphic {
+  width: 100%;
+  height: 100%;
+  animation: fusca-bounce 0.45s ease-in-out infinite alternate;
+}
+
+/* Full-Width Two-Lane Highway Traffic at Bottom of Welcome Screen */
+.gate-bottom-highway {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 92px;
+  z-index: 1;
+  background: linear-gradient(180deg, rgba(0, 15, 43, 0) 0%, #000D26 24%, #000B21 100%);
+  border-top: 1px solid rgba(56, 189, 248, 0.24);
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.gate-highway-lane {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2.5px;
+  background-image: repeating-linear-gradient(90deg, rgba(56, 189, 248, 0.42) 0 26px, transparent 26px 52px);
+  background-size: 52px 2.5px;
+  animation: road-scroll 0.8s linear infinite;
+}
+
+.gate-highway-lane.lane-top {
+  bottom: 46px;
+  opacity: 0.55;
+  animation-direction: reverse;
+  animation-duration: 1.05s;
+}
+
+.gate-highway-lane.lane-bottom {
+  bottom: 16px;
+}
+
+.gate-traffic-car {
+  position: absolute;
+  left: 0;
+  width: 104px;
+  height: 41px;
+  will-change: transform;
+}
+
+.gate-traffic-car .fusca-graphic {
+  width: 100%;
+  height: 100%;
+  animation: fusca-bounce 0.42s ease-in-out infinite alternate;
+  filter: drop-shadow(0 4px 10px rgba(0, 176, 240, 0.28));
+}
+
+.traffic-r1 {
+  bottom: 8px;
+  animation: drive-right 7.6s linear infinite;
+}
+
+.traffic-r2 {
+  bottom: 10px;
+  width: 92px;
+  height: 36px;
+  animation: drive-right 10.4s linear infinite;
+  animation-delay: -4.2s;
+}
+
+.traffic-r3 {
+  bottom: 8px;
+  width: 98px;
+  height: 39px;
+  animation: drive-right 8.8s linear infinite;
+  animation-delay: -6.8s;
+}
+
+.traffic-l1 {
+  bottom: 40px;
+  width: 86px;
+  height: 34px;
+  opacity: 0.88;
+  animation: drive-left 9.2s linear infinite;
+  animation-delay: -2.1s;
+}
+
+.traffic-l2 {
+  bottom: 42px;
+  width: 82px;
+  height: 32px;
+  opacity: 0.82;
+  animation: drive-left 12.2s linear infinite;
+  animation-delay: -7.5s;
+}
+
+.traffic-l1 .fusca-graphic,
+.traffic-l2 .fusca-graphic {
+  transform: scaleX(-1);
+  animation: fusca-bounce-reverse 0.46s ease-in-out infinite alternate;
+}
+
+@keyframes gate-drive {
+  0% {
+    transform: translate3d(-96px, 0, 0);
+  }
+  100% {
+    transform: translate3d(520px, 0, 0);
+  }
+}
+
+/* Visitor Chip in Header & Change Visitor Actions */
+.visitor-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  max-width: 195px;
+  padding: 0 14px;
+  border-radius: var(--radius-pill);
+  background-color: rgba(0, 176, 240, 0.16);
+  border: 1px solid rgba(56, 189, 248, 0.42);
+  color: var(--vw-ice);
+  font-size: 0.86rem;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.visitor-chip:hover {
+  border-color: var(--vw-led);
+  background-color: rgba(0, 176, 240, 0.22);
+}
+
+.visitor-chip-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: #38BDF8;
+  flex-shrink: 0;
+}
+
+.visitor-chip-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.visitor-chip strong {
+  color: #FFFFFF;
+  font-weight: 700;
+}
+
+.drawer-change-visitor,
+.footer-change-visitor {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--vw-led);
+  padding: 4px 0;
+  transition: color 0.2s ease;
+}
+
+.drawer-change-visitor {
+  margin-top: 10px;
+}
+
+.drawer-change-visitor:hover,
+.footer-change-visitor:hover {
+  color: #FFFFFF;
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   Mathematically Meshed Gear Trains & Close-Up Automotive Parts
+   Exact Module-6 Tooth Ratio: Z12 (+1x) <-> Z8 (-1.5x, +22.5deg) <-> Z10 (+1.2x, +18deg)
+   ========================================================================== */
+
+.mesh-g12 {
+  transform: rotate(var(--scroll-deg));
+}
+
+.mesh-g8 {
+  transform: rotate(calc(22.5deg - var(--scroll-deg) * 1.5));
+}
+
+.mesh-g10 {
+  transform: rotate(calc(18deg + var(--scroll-deg) * 1.2));
+}
+
+.has-mech {
+  position: relative;
+  overflow: hidden;
+}
+
+.container-rel {
+  position: relative;
+}
+
+.container-rel > *:not(.meshed-cluster):not(.mech-part):not(.mech-wheel-close) {
+  position: relative;
+  z-index: 2;
+}
+
+.meshed-cluster,
+.mech-wheel-close,
+.mech-part {
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+  color: rgba(56, 189, 248, 0.2);
+}
+
+.scroll-cw-fast {
+  transform: rotate(calc(var(--scroll-deg) * 0.95));
+}
+
+/* Welcome Gate Clusters — Hugging the Welcome Card Closely */
+.gate-cluster-tr {
+  width: 170px;
+  height: 162px;
+  top: -54px;
+  right: -52px;
+  color: rgba(56, 189, 248, 0.28);
+  filter: drop-shadow(0 0 12px rgba(0, 176, 240, 0.22));
+}
+
+.gate-cluster-bl {
+  width: 152px;
+  height: 98px;
+  bottom: -28px;
+  left: -58px;
+  color: rgba(125, 211, 252, 0.26);
+  filter: drop-shadow(0 0 10px rgba(0, 176, 240, 0.2));
+}
+
+/* Hero Clusters — Close to Title & Hugging the VW Cockpit */
+.hero-cluster-left {
+  width: 150px;
+  height: 97px;
+  top: -30px;
+  left: -22px;
+  color: rgba(56, 189, 248, 0.16);
+}
+
+.cockpit-cluster {
+  width: 176px;
+  height: 168px;
+  top: -46px;
+  right: -42px;
+  color: rgba(56, 189, 248, 0.24);
+  filter: drop-shadow(0 0 12px rgba(0, 176, 240, 0.2));
+}
+
+/* Section Clusters — Positioned Right Next to Headers & Cards */
+.section-cluster-tr {
+  width: 184px;
+  height: 176px;
+  top: -28px;
+  right: 12px;
+  color: rgba(56, 189, 248, 0.19);
+}
+
+.section-cluster-tr-compact {
+  width: 168px;
+  height: 108px;
+  top: -18px;
+  right: 14px;
+  color: rgba(56, 189, 248, 0.2);
+}
+
+.contact-cluster {
+  width: 160px;
+  height: 104px;
+  top: -36px;
+  right: 26px;
+  color: rgba(56, 189, 248, 0.22);
+}
+
+.mech-wheel-close {
+  width: 128px;
+  height: 128px;
+  bottom: -24px;
+  left: -18px;
+  color: rgba(0, 176, 240, 0.14);
+}
+
+.part-sparkplug {
+  width: 48px;
+  height: 64px;
+  bottom: 10px;
+  right: 26px;
+  color: rgba(125, 211, 252, 0.2);
+  animation: part-float 4s ease-in-out infinite alternate;
+}
+
+/* Mechanical Transmission Belt Strip between About & Pillars */
+.mech-belt-strip {
+  background: linear-gradient(90deg, #00102E 0%, #002766 50%, #00102E 100%);
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 10px 20px;
+  overflow: hidden;
+}
+
+.mech-belt-inner {
+  max-width: var(--container-max);
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.belt-meshed-pair {
+  width: 62px;
+  height: 40px;
+  color: var(--vw-led);
+  flex-shrink: 0;
+}
+
+.belt-meshed-flip {
+  transform: scaleX(-1);
+}
+
+.belt-label {
+  font-family: var(--font-display);
+  font-size: clamp(0.68rem, 1.3vw, 0.76rem);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-align: center;
+  color: var(--vw-ice);
+  line-height: 1.45;
+  white-space: normal;
+}
+
+/* ==========================================================================
+   VW 4-Cylinder TSI Turbo Engine & Scroll Speedometer (Inside Hero Cockpit)
+   ========================================================================== */
+
+.cockpit-engine-bay {
+  position: relative;
+  overflow: hidden;
+  margin-block: 16px;
+  padding: 13px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(180deg, rgba(0, 15, 43, 0.92), rgba(0, 26, 71, 0.76));
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  display: grid;
+  grid-template-columns: minmax(0, 1.38fr) minmax(110px, 0.85fr);
+  gap: 12px;
+  align-items: center;
+  transition: border-color 0.22s ease, box-shadow 0.22s ease, background 0.25s ease;
+}
+
+.cockpit-engine-bay > *:not(.nitro-streaks) {
+  position: relative;
+  z-index: 2;
+}
+
+.nitro-streaks {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.22s ease;
+}
+
+.cockpit-engine-bay.is-nitro .nitro-streaks {
+  opacity: 1;
+}
+
+.nitro-streaks span {
+  position: absolute;
+  left: -120px;
+  height: 2px;
+  width: 96px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, #00E5FF, #FFFFFF, transparent);
+  animation: nitro-streak-fly 0.45s linear infinite;
+}
+
+.nitro-streaks span:nth-child(1) { top: 24%; animation-delay: 0s; }
+.nitro-streaks span:nth-child(2) { top: 54%; width: 125px; animation-delay: 0.16s; }
+.nitro-streaks span:nth-child(3) { top: 78%; width: 84px; animation-delay: 0.31s; }
+
+.cockpit-engine-bay.is-turbo-active {
+  border-color: rgba(56, 189, 248, 0.72);
+  box-shadow: 0 0 22px rgba(0, 176, 240, 0.28), inset 0 0 18px rgba(0, 176, 240, 0.12);
+}
+
+.cockpit-engine-bay.is-nitro {
+  border-color: #00E5FF;
+  background: linear-gradient(135deg, rgba(0, 26, 77, 0.96), rgba(0, 58, 128, 0.88), rgba(0, 19, 54, 0.96));
+  box-shadow: 0 0 32px rgba(0, 229, 255, 0.48), inset 0 0 26px rgba(0, 229, 255, 0.22);
+}
+
+.cockpit-engine-bay.is-redline {
+  border-color: #38BDF8;
+  box-shadow: 0 0 36px rgba(0, 229, 255, 0.62), inset 0 0 28px rgba(56, 189, 248, 0.28);
+}
+
+.tsi-engine-widget {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.engine-header-row {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  white-space: nowrap;
+}
+
+.engine-caption {
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--vw-led);
+}
+
+.engine-badge {
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background-color: rgba(56, 189, 248, 0.18);
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  font-family: var(--font-display);
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #BAE6FD;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.cockpit-engine-bay.is-turbo-active .engine-badge {
+  background-color: rgba(0, 176, 240, 0.32);
+  border-color: #7DD3FC;
+  color: #FFFFFF;
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.75);
+}
+
+.cockpit-engine-bay.is-nitro .engine-badge {
+  background: linear-gradient(135deg, #00E5FF, #38BDF8);
+  border-color: #FFFFFF;
+  color: #001438;
+  box-shadow: 0 0 18px rgba(0, 229, 255, 0.95);
+  transform: scale(1.06);
+}
+
+.tsi-engine-svg {
+  width: 100%;
+  height: auto;
+  max-height: 92px;
+  transform-origin: center;
+}
+
+.cockpit-engine-bay.is-turbo-active .tsi-engine-svg {
+  animation: engine-tremor-soft 0.13s linear infinite;
+}
+
+.cockpit-engine-bay.is-nitro .tsi-engine-svg {
+  animation: engine-tremor-hard 0.075s linear infinite;
+}
+
+.cockpit-engine-bay.is-turbo-active .turbo-housing {
+  stroke: #7DD3FC;
+  filter: drop-shadow(0 0 7px rgba(56, 189, 248, 0.85));
+}
+
+.cockpit-engine-bay.is-nitro .turbo-housing {
+  stroke: #00E5FF;
+  filter: drop-shadow(0 0 12px rgba(0, 229, 255, 1));
+}
+
+.cockpit-engine-bay.is-nitro .turbo-blade {
+  stroke: #E0F2FE;
+}
+
+.cockpit-engine-bay.is-nitro .tsi-ignite {
+  fill: #00E5FF;
+  filter: drop-shadow(0 0 10px #00E5FF);
+}
+
+/* Nitro Flame Jet Shooting Out of Turbo Exhaust */
+.nitro-jet {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: left center;
+  transform: scaleX(0.2);
+  transition: opacity 0.18s ease, transform 0.2s ease;
+}
+
+.cockpit-engine-bay.is-nitro .nitro-jet {
+  opacity: 1;
+  transform: scaleX(1);
+  animation: nitro-flame-flicker 0.12s ease-in-out infinite alternate;
+}
+
+.nitro-flame-outer {
+  fill: #00E5FF;
+  filter: drop-shadow(0 0 8px #00E5FF);
+}
+
+.nitro-flame-inner {
+  fill: #F0F9FF;
+}
+
+.tsi-head {
+  fill: #0A3882;
+  stroke: rgba(125, 211, 252, 0.55);
+  stroke-width: 1.4;
+}
+
+.tsi-block {
+  fill: #042052;
+  stroke: rgba(56, 189, 248, 0.42);
+  stroke-width: 1.4;
+}
+
+.tsi-pan {
+  fill: #021436;
+  stroke: rgba(125, 211, 252, 0.35);
+  stroke-width: 1.3;
+}
+
+.tsi-chamber {
+  fill: #00102D;
+  stroke: rgba(56, 189, 248, 0.32);
+  stroke-width: 1.1;
+}
+
+.tsi-plug {
+  fill: #E2E8F0;
+}
+
+.tsi-ignite {
+  fill: #38BDF8;
+  filter: drop-shadow(0 0 6px #38BDF8);
+}
+
+.tsi-piston-head {
+  fill: #CBD5E1;
+  stroke: #38BDF8;
+  stroke-width: 1.1;
+}
+
+.tsi-ring {
+  stroke: #001E50;
+  stroke-width: 1.2;
+}
+
+.tsi-rod {
+  fill: #7DD3FC;
+}
+
+.tsi-piston {
+  shape-rendering: geometricPrecision;
+}
+
+.tsi-crank-axis {
+  stroke: #64748B;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.tsi-crank-journal {
+  fill: #001E50;
+  stroke: #38BDF8;
+  stroke-width: 1.8;
+}
+
+.tsi-manifold {
+  stroke: rgba(125, 211, 252, 0.55);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.turbo-housing {
+  fill: #062863;
+  stroke: #38BDF8;
+  stroke-width: 1.8;
+}
+
+.turbo-cavity {
+  fill: #00112E;
+  stroke: rgba(186, 230, 253, 0.35);
+  stroke-width: 1.2;
+}
+
+.turbo-impeller-live {
+  shape-rendering: geometricPrecision;
+}
+
+.turbo-blade {
+  stroke: #38BDF8;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+
+.turbo-nut {
+  fill: #BAE6FD;
+}
+
+/* 0-250 KM/H Speedometer + Live RPM & Gear Cluster */
+.speedo-widget {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 6px 6px;
+  border-radius: var(--radius-sm);
+  background-color: rgba(0, 12, 36, 0.78);
+  border: 1px solid rgba(56, 189, 248, 0.26);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cockpit-engine-bay.is-turbo-active .speedo-widget {
+  border-color: rgba(56, 189, 248, 0.6);
+}
+
+.cockpit-engine-bay.is-nitro .speedo-widget {
+  border-color: #00E5FF;
+  box-shadow: 0 0 18px rgba(0, 229, 255, 0.42);
+  animation: engine-tremor-soft 0.095s linear infinite;
+}
+
+.cockpit-engine-bay.is-nitro .speedo-arc {
+  stroke: #00E5FF;
+  filter: drop-shadow(0 0 8px #00E5FF);
+}
+
+.cockpit-engine-bay.is-nitro .rpm-arc {
+  stroke: #38BDF8;
+}
+
+.cockpit-engine-bay.is-nitro .speedo-pivot {
+  fill: #00E5FF;
+}
+
+.cockpit-engine-bay.is-nitro .speedo-gear-badge {
+  background-color: rgba(0, 229, 255, 0.32);
+  border-color: #00E5FF;
+  color: #FFFFFF;
+}
+
+.speedo-svg {
+  width: 98px;
+  height: 58px;
+}
+
+.speedo-track {
+  fill: none;
+  stroke: rgba(148, 178, 216, 0.22);
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+
+.speedo-arc {
+  fill: none;
+  stroke: #38BDF8;
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-dasharray: 139;
+  stroke-dashoffset: 139;
+  filter: drop-shadow(0 0 4px rgba(56, 189, 248, 0.75));
+  transition: stroke 0.2s ease;
+}
+
+.cockpit-engine-bay.is-redline .speedo-arc {
+  stroke: #FB923C;
+  filter: drop-shadow(0 0 6px rgba(249, 115, 22, 0.9));
+}
+
+.rpm-track {
+  fill: none;
+  stroke: rgba(148, 178, 216, 0.16);
+  stroke-width: 3.2;
+  stroke-linecap: round;
+}
+
+.rpm-arc {
+  fill: none;
+  stroke: #7DD3FC;
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  stroke-dasharray: 107;
+  stroke-dashoffset: 107;
+  transition: stroke 0.18s ease;
+}
+
+.cockpit-engine-bay.is-redline .rpm-arc {
+  stroke: #EF4444;
+}
+
+.speedo-tick {
+  fill: var(--text-muted);
+  font-family: var(--font-display);
+  font-size: 7.5px;
+  font-weight: 700;
+}
+
+.speedo-needle-group {
+  transform-origin: 56px 56px;
+}
+
+.speedo-needle {
+  stroke: #F8FAFC;
+  stroke-width: 2.3;
+  stroke-linecap: round;
+}
+
+.speedo-pivot {
+  fill: #00B0F0;
+}
+
+.cockpit-engine-bay.is-redline .speedo-pivot {
+  fill: #FB923C;
+}
+
+.speedo-readout {
+  display: flex;
+  align-items: baseline;
+  gap: 3px;
+  margin-top: -4px;
+}
+
+.speedo-readout strong {
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: #FFFFFF;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.speedo-readout span {
+  font-size: 0.58rem;
+  font-weight: 700;
+  color: var(--vw-led);
+  letter-spacing: 0.06em;
+}
+
+.speedo-rpm-row {
+  margin-top: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.speedo-gear-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 16px;
+  padding: 0 5px;
+  border-radius: 4px;
+  background-color: rgba(56, 189, 248, 0.2);
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  font-family: var(--font-display);
+  font-size: 0.62rem;
+  font-weight: 800;
+  color: #FFFFFF;
+}
+
+.cockpit-engine-bay.is-redline .speedo-gear-badge {
+  background-color: rgba(249, 115, 22, 0.3);
+  border-color: #FB923C;
+}
+
+.speedo-rpm-value {
+  font-family: var(--font-display);
+  font-size: 0.63rem;
+  font-weight: 700;
+  color: var(--vw-ice);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   Classic VW Fusca SVG Styling & Color Variants
+   ========================================================================== */
+
+#fusca-svg .fusca-body {
+  fill: var(--fusca-body-color);
+}
+
+#fusca-svg .fusca-fender {
+  fill: var(--fusca-fender-color);
+  stroke: rgba(255, 255, 255, 0.3);
+  stroke-width: 0.8;
+}
+
+#fusca-svg .fusca-window {
+  fill: var(--fusca-window-color);
+}
+
+#fusca-svg .fusca-trim {
+  stroke: var(--fusca-chrome-color);
+}
+
+#fusca-svg .fusca-chrome {
+  fill: var(--fusca-chrome-color);
+}
+
+#fusca-svg .fusca-headlight {
+  fill: #FEF9C3;
+}
+
+#fusca-svg .fusca-taillight {
+  fill: #F87171;
+}
+
+#fusca-svg .fusca-beam {
+  fill: var(--fusca-beam-color);
+  opacity: var(--fusca-beam-opacity);
+  transition: opacity 0.25s ease;
+}
+
+#fusca-svg .fusca-shadow {
+  fill: rgba(0, 6, 18, 0.45);
+}
+
+#fusca-svg .fusca-puff {
+  fill: var(--fusca-puff-color);
+  animation: fusca-puff 0.85s ease-out infinite;
+}
+
+#fusca-svg .fusca-puff-2 {
+  animation-delay: 0.38s;
+}
+
+#fusca-svg .wheel-tire {
+  fill: var(--fusca-tire-color);
+}
+
+#fusca-svg .wheel-rim {
+  fill: var(--fusca-rim-color);
+}
+
+#fusca-svg .wheel-hub {
+  fill: var(--fusca-hub-color);
+}
+
+#fusca-svg .wheel-spoke {
+  stroke: var(--fusca-hub-color);
+  stroke-width: 1.3;
+  stroke-linecap: round;
+}
+
+#fusca-svg .fusca-wheel {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: wheel-spin 0.42s linear infinite;
+}
+
+/* Fusca Color Variants */
+.fusca-variant-vwblue {
+  --fusca-body-color: #0077D9;
+  --fusca-fender-color: #00B0F0;
+  --fusca-window-color: #E0F2FE;
+  --fusca-hub-color: #001E50;
+}
+
+.fusca-variant-electric {
+  --fusca-body-color: #38BDF8;
+  --fusca-fender-color: #7DD3FC;
+  --fusca-window-color: #F0F9FF;
+  --fusca-hub-color: #001438;
+}
+
+.fusca-variant-pearl {
+  --fusca-body-color: #E2E8F0;
+  --fusca-fender-color: #94A3B8;
+  --fusca-window-color: #003580;
+  --fusca-chrome-color: #FFFFFF;
+  --fusca-hub-color: #001E50;
+}
+
+.fusca-variant-sky {
+  --fusca-body-color: #0EA5E9;
+  --fusca-fender-color: #38BDF8;
+  --fusca-window-color: #E0F2FE;
+  --fusca-hub-color: #001E50;
+}
+
+.fusca-variant-classic {
+  --fusca-body-color: #0284C7;
+  --fusca-fender-color: #38BDF8;
+  --fusca-window-color: #E0F2FE;
+  --fusca-hub-color: #001E50;
+}
+
+body.fusca-horn-flash {
+  --fusca-beam-opacity: 0.92;
+}
+
+/* ==========================================================================
+   VW Lightbar Accent
+   ========================================================================== */
+
+.vw-lightbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #003580 0%, #00B0F0 35%, #BAE6FD 50%, #00B0F0 65%, #003580 100%);
+  background-size: 220% 100%;
+  box-shadow: 0 0 16px rgba(56, 189, 248, 0.55);
+  animation: vw-lightbar-flow 4.5s ease-in-out infinite;
+}
+
+/* ==========================================================================
+   Container & Sections
+   ========================================================================== */
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+
+.section {
+  padding-block: 68px;
+}
+
+.section-alt {
+  background-color: var(--bg-alt);
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.section-header {
+  max-width: 740px;
+  margin-bottom: 36px;
+}
+
+.section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+
+.section-eyebrow.eyebrow-personal {
+  font-size: clamp(0.95rem, 1.7vw, 1.12rem);
+  letter-spacing: 0.08em;
+  color: #7DD3FC;
+}
+
+.section-eyebrow::before {
+  content: "";
+  width: 24px;
+  height: 2.5px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--vw-electric), var(--vw-ice));
+}
+
+.section-title {
+  font-size: clamp(1.65rem, 3.8vw, 2.4rem);
+  font-weight: 700;
+  line-height: 1.16;
+}
+
+.section-description {
+  margin-top: 14px;
+  font-size: clamp(1.05rem, 1.7vw, 1.18rem);
+  line-height: 1.72;
+}
+
+.section-description strong[data-visitor-first],
+.about-narrative strong[data-visitor-first],
+.hero-description strong[data-visitor-first],
+.contact-description strong[data-visitor-full] {
+  color: #38BDF8;
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   Header, Telemetry Pill & Scroll-Driven Fusca Road (Fixed & Rock-Solid)
+   ========================================================================== */
+
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  z-index: 120;
+  background-color: var(--header-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border-subtle);
+  transition: background-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.site-header.is-scrolled {
+  background-color: rgba(0, 16, 46, 0.96);
+  box-shadow: var(--shadow-md);
+}
+
+.header-inner {
+  height: var(--header-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+  flex-shrink: 0;
+}
+
+.brand-mark {
+  width: 42px;
+  height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #003C96, #00B0F0);
+  color: #FFFFFF;
+  overflow: hidden;
+  border: 2px solid rgba(56, 189, 248, 0.7);
+  box-shadow: 0 0 16px rgba(0, 176, 240, 0.38);
+  transition: transform 0.28s var(--ease-out);
+}
+
+.brand:hover .brand-mark {
+  transform: scale(1.06);
+}
+
+.brand-avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  display: block;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.brand-name {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(0.95rem, 1.3vw, 1.08rem);
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.brand-role {
+  font-size: 0.71rem;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.desktop-nav {
+  display: none;
+}
+
+.nav-list {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 13px;
+  border-radius: var(--radius-pill);
+  font-size: 0.89rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.nav-link:hover,
+.nav-link.is-active {
+  color: var(--text-primary);
+  background-color: var(--surface-tint);
+}
+
+.nav-link.is-active {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.menu-toggle {
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  background-color: var(--surface);
+  color: var(--text-primary);
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.menu-toggle:hover {
+  border-color: var(--vw-led);
+  color: var(--vw-led);
+}
+
+.menu-bars {
+  width: 17px;
+  height: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.menu-bars span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  border-radius: 2px;
+  background-color: currentColor;
+  transition: transform 0.25s var(--ease-out), opacity 0.2s ease;
+}
+
+.menu-toggle[aria-expanded="true"] .menu-bars span:nth-child(1) {
+  transform: translateY(5px) rotate(45deg);
+}
+
+.menu-toggle[aria-expanded="true"] .menu-bars span:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-toggle[aria-expanded="true"] .menu-bars span:nth-child(3) {
+  transform: translateY(-5px) rotate(-45deg);
+}
+
+/* Dedicated Scroll-Driven Fusca Lane (never overlaps header text or links) */
+.scroll-road {
+  position: relative;
+  height: 18px;
+  width: 100%;
+  background-color: rgba(0, 12, 34, 0.85);
+  border-top: 1px solid rgba(56, 189, 248, 0.14);
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+
+.scroll-road-fill {
+  height: 3px;
+  width: 0%;
+  background: linear-gradient(90deg, #0066CC, #00B0F0, #BAE6FD);
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.85);
+  transition: width 0.08s linear;
+}
+
+.scroll-fusca {
+  position: absolute;
+  bottom: 1px;
+  left: 1.5%;
+  width: 38px;
+  height: 16px;
+  transform: translateX(-18px);
+  pointer-events: none;
+  transition: left 0.08s linear;
+  filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.6));
+}
+
+.scroll-fusca .fusca-graphic {
+  width: 100%;
+  height: 100%;
+}
+
+/* Mobile Drawer & Backdrop (rendered directly in body above fixed header) */
+.mobile-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background-color: var(--backdrop-bg);
+  backdrop-filter: blur(5px);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.mobile-backdrop.is-open {
+  opacity: 1;
+}
+
+.mobile-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 210;
+  width: min(320px, 86vw);
+  height: 100dvh;
+  background-color: #001740;
+  border-left: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  transform: translateX(104%);
+  visibility: hidden;
+  transition: transform 0.32s var(--ease-out), visibility 0.32s ease;
+}
+
+.mobile-drawer.is-open {
+  transform: translateX(0);
+  visibility: visible;
+}
+
+.mobile-drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.mobile-drawer-title {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--accent);
+}
+
+.drawer-close {
+  width: 38px;
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  color: var(--text-primary);
+}
+
+.drawer-close svg {
+  width: 18px;
+  height: 18px;
+}
+
+.mobile-nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 20px;
+}
+
+.mobile-nav-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 14px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.mobile-nav-link:hover,
+.mobile-nav-link.is-active {
+  background-color: var(--accent-soft);
+  color: var(--accent);
+}
+
+.mobile-drawer-footer {
+  margin-top: auto;
+  padding-top: 18px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.mobile-drawer-meta {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.mobile-drawer-sub {
+  margin-top: 4px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   Animated Fusca Highways (Bip! Turbo Active by Default)
+   ========================================================================== */
+
+.fusca-highway {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  user-select: none;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.highway-hero {
+  height: 84px;
+  margin-top: 42px;
+  background: linear-gradient(180deg, transparent 0%, transparent 46%, var(--road-asphalt) 46%, var(--road-asphalt) 100%);
+  border-bottom: 2px solid var(--road-edge);
+}
+
+.highway-divider {
+  height: 66px;
+  background: linear-gradient(180deg, var(--bg-primary) 0%, var(--bg-primary) 32%, var(--road-asphalt) 32%, var(--road-asphalt) 100%);
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.highway-footer {
+  height: 68px;
+  margin-top: 44px;
+  margin-bottom: -68px;
+  background: linear-gradient(180deg, transparent 0%, transparent 36%, var(--road-asphalt) 36%, var(--road-asphalt) 100%);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.highway-skyline {
+  position: absolute;
+  inset: 0 0 54% 0;
+  background-image:
+    radial-gradient(circle at 20% 80%, rgba(0, 176, 240, 0.22), transparent 34%),
+    radial-gradient(circle at 78% 75%, rgba(56, 189, 248, 0.16), transparent 36%);
+}
+
+.highway-lane {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 13px;
+  height: 3px;
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--road-dash) 0 28px,
+    transparent 28px 56px
+  );
+  background-size: 56px 3px;
+  animation: road-scroll 0.85s linear infinite;
+}
+
+.highway-divider .highway-lane {
+  animation-direction: reverse;
+  animation-duration: 1.05s;
+}
+
+.fusca-cruiser {
+  position: absolute;
+  bottom: 8px;
+  left: 0;
+  width: 116px;
+  height: 46px;
+  will-change: transform;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.fusca-cruiser .fusca-graphic {
+  width: 100%;
+  height: 100%;
+  animation: fusca-bounce 0.42s ease-in-out infinite alternate;
+  filter: drop-shadow(0 4px 10px rgba(0, 176, 240, 0.25));
+}
+
+.cruiser-primary {
+  animation: drive-right 8.5s linear infinite;
+}
+
+.cruiser-secondary {
+  width: 90px;
+  height: 36px;
+  bottom: 18px;
+  opacity: 0.9;
+  animation: drive-right 12.5s linear infinite;
+  animation-delay: -5.5s;
+}
+
+.cruiser-reverse {
+  width: 106px;
+  height: 42px;
+  bottom: 8px;
+  animation: drive-left 10s linear infinite;
+}
+
+.cruiser-reverse .fusca-graphic {
+  transform: scaleX(-1);
+  animation: fusca-bounce-reverse 0.44s ease-in-out infinite alternate;
+}
+
+.cruiser-footer {
+  width: 108px;
+  height: 43px;
+  bottom: 8px;
+  animation: drive-right 9.5s linear infinite;
+  animation-delay: -3s;
+}
+
+.fusca-cruiser.is-revving .fusca-graphic {
+  animation: fusca-wheelie 0.55s var(--ease-out);
+}
+
+.cruiser-reverse.is-revving .fusca-graphic {
+  animation: fusca-wheelie-reverse 0.55s var(--ease-out);
+}
+
+/* Always-Active "Bip! Bip!" Speech Bubbles */
+.horn-bubble {
+  position: absolute;
+  top: -24px;
+  right: 18px;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, #38BDF8, #BAE6FD);
+  color: #001438;
+  font-family: var(--font-display);
+  font-size: 0.69rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.55);
+  animation: bip-bob 1.9s ease-in-out infinite;
+}
+
+.horn-bubble-reverse {
+  right: auto;
+  left: 14px;
+}
+
+/* ==========================================================================
+   Hero Section
+   ========================================================================== */
+
+.hero {
+  position: relative;
+  padding-block: 48px 0;
+  overflow: hidden;
+  background: radial-gradient(ellipse 80% 60% at 75% 15%, rgba(0, 119, 217, 0.28), transparent 62%),
+    radial-gradient(ellipse 60% 55% at 15% 75%, rgba(0, 176, 240, 0.16), transparent 60%),
+    var(--bg-primary);
+}
+
+.hero-bg-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.85) 62%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.85) 62%, transparent 100%);
+}
+
+/* Dynamic Automotive Speed Lines in Hero */
+.speed-lines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.speed-lines span {
+  position: absolute;
+  left: -240px;
+  height: 2px;
+  width: 180px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.65), #BAE6FD, transparent);
+  opacity: 0;
+  animation: speed-streak 3.8s linear infinite;
+}
+
+.speed-lines span:nth-child(1) {
+  top: 16%;
+  width: 160px;
+  animation-duration: 3.2s;
+  animation-delay: 0s;
+}
+
+.speed-lines span:nth-child(2) {
+  top: 34%;
+  width: 220px;
+  animation-duration: 4.1s;
+  animation-delay: 1.1s;
+}
+
+.speed-lines span:nth-child(3) {
+  top: 52%;
+  width: 140px;
+  animation-duration: 2.9s;
+  animation-delay: 0.5s;
+}
+
+.speed-lines span:nth-child(4) {
+  top: 68%;
+  width: 240px;
+  animation-duration: 3.6s;
+  animation-delay: 1.9s;
+}
+
+.speed-lines span:nth-child(5) {
+  top: 82%;
+  width: 190px;
+  animation-duration: 4.4s;
+  animation-delay: 2.6s;
+}
+
+/* Welcome Celebration LED Sparks */
+.vw-spark-particle {
+  position: fixed;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #FFFFFF 0%, #38BDF8 65%, transparent 100%);
+  box-shadow: 0 0 12px #38BDF8;
+  pointer-events: none;
+  z-index: 350;
+  animation: spark-fly 0.9s var(--ease-out) forwards;
+}
+
+.hero-layout {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 36px;
+  align-items: center;
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 18px;
+  border-radius: var(--radius-pill);
+  background-color: rgba(5, 37, 94, 0.9);
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  font-size: clamp(0.92rem, 1.7vw, 1.08rem);
+  font-weight: 600;
+  color: var(--vw-ice);
+  box-shadow: 0 6px 20px -6px rgba(0, 176, 240, 0.35);
+  margin-bottom: 22px;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.hero-eyebrow strong {
+  color: #38BDF8;
+  font-weight: 800;
+}
+
+.status-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background-color: var(--vw-led);
+  box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.25);
+  flex-shrink: 0;
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* Cartoonized Alanis Responsive Banner Matching Presentation Text Width (max-width: 60ch) */
+.hero-mascot-wrap {
+  width: 100%;
+  max-width: 60ch;
+  margin-top: 20px;
+  margin-bottom: 4px;
+}
+
+.hero-mascot {
+  position: relative;
+  width: 100%;
+  height: clamp(160px, 24vw, 220px);
+  border-radius: var(--radius-md);
+  background: radial-gradient(ellipse 60% 80% at 68% 72%, rgba(0, 176, 240, 0.24), transparent 70%),
+    linear-gradient(90deg, #04235A 0%, #05245B 62%, #041E4F 100%);
+  border: 1.5px solid rgba(56, 189, 248, 0.45);
+  box-shadow: 0 12px 28px -8px rgba(0, 14, 42, 0.65), 0 0 18px rgba(0, 176, 240, 0.18);
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.hero-mascot:hover {
+  border-color: rgba(56, 189, 248, 0.72);
+  box-shadow: 0 14px 32px -8px rgba(0, 176, 240, 0.35), 0 0 22px rgba(56, 189, 248, 0.28);
+}
+
+.hero-title {
+  font-size: clamp(1.9rem, 4.6vw, 3.1rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.09;
+  color: var(--text-primary);
+}
+
+.hero-subtitle {
+  margin-top: 16px;
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 2.2vw, 1.18rem);
+  font-weight: 600;
+  color: var(--accent);
+  line-height: 1.45;
+}
+
+.hero-subtitle strong {
+  color: #FFFFFF;
+  font-weight: 800;
+}
+
+.hero-subtitle .sep {
+  margin-inline: 6px;
+  color: var(--vw-chrome);
+  font-weight: 400;
+}
+
+.hero-description {
+  margin-top: 18px;
+  max-width: 60ch;
+  font-size: clamp(1.06rem, 1.75vw, 1.18rem);
+  line-height: 1.72;
+  color: var(--text-secondary);
+}
+
+.hero-description strong {
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 13px 24px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-display);
+  font-size: 0.94rem;
+  font-weight: 700;
+  transition: transform 0.22s var(--ease-out), background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+  width: 100%;
+}
+
+.btn svg {
+  width: 17px;
+  height: 17px;
+  transition: transform 0.22s var(--ease-out);
+}
+
+.btn-primary {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+  box-shadow: 0 10px 26px -6px rgba(56, 189, 248, 0.5);
+}
+
+.btn-primary::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(110deg, transparent, rgba(255, 255, 255, 0.42), transparent);
+  animation: btn-sheen 4.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.btn-primary:hover {
+  background-color: var(--btn-primary-hover);
+  transform: translateY(-2px);
+}
+
+.btn-primary:hover svg {
+  transform: translateX(3px);
+}
+
+.btn-secondary {
+  background-color: rgba(5, 37, 94, 0.72);
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+}
+
+.btn-secondary:hover {
+  border-color: var(--vw-led);
+  color: var(--vw-led);
+  transform: translateY(-2px);
+}
+
+/* Quick Hero Badges */
+.hero-badges {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-top: 30px;
+}
+
+.badge-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  background-color: rgba(5, 37, 94, 0.78);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.2s ease, transform 0.2s var(--ease-out);
+}
+
+.badge-item:hover {
+  border-color: var(--vw-led);
+  transform: translateY(-1px);
+}
+
+.badge-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background-color: var(--accent-soft);
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.badge-icon svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* VW Cockpit Executive Panel (Responsive Single-Line Layout) */
+.hero-panel {
+  position: relative;
+  width: 100%;
+}
+
+.panel-card {
+  position: relative;
+  z-index: 2;
+  background: linear-gradient(165deg, #072A69 0%, #031B48 100%);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  padding: 22px;
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+
+.panel-top {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-top: 4px;
+}
+
+.panel-avatar {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #005BB5, #00B0F0);
+  color: #FFFFFF;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.32rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+  box-shadow: 0 0 0 3px #041F50, 0 0 18px rgba(56, 189, 248, 0.55);
+}
+
+.panel-avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  display: block;
+}
+
+.panel-avatar-img[hidden] {
+  display: none;
+}
+
+.panel-avatar-fallback {
+  display: none;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+}
+
+.panel-avatar-fallback.is-visible {
+  display: inline-flex;
+}
+
+.panel-identity {
+  min-width: 0;
+  flex: 1;
+}
+
+.panel-kicker {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.panel-name {
+  font-size: clamp(1.06rem, 1.55vw, 1.28rem);
+  font-weight: 700;
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.panel-headline {
+  font-size: clamp(0.76rem, 1vw, 0.84rem);
+  color: var(--text-secondary);
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mascot-photo {
+  height: 100%;
+  width: auto;
+  max-width: 100%;
+  flex-shrink: 0;
+  object-fit: contain;
+  object-position: left bottom;
+  display: block;
+  /* Preserve 100% of the silver laptop screen while softly blending only the very edge */
+  -webkit-mask-image: linear-gradient(90deg, #000 94%, transparent 100%);
+  mask-image: linear-gradient(90deg, #000 94%, transparent 100%);
+}
+
+.mascot-docs-overlay {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 34%;
+  width: 66%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* Holographic Beam & Energy Rays Radiating from the Laptop Screen */
+.holo-beam {
+  animation: holo-beam-pulse 2.6s ease-in-out infinite alternate;
+}
+
+.holo-ray {
+  stroke: rgba(0, 229, 255, 0.45);
+  stroke-width: 1.2;
+  stroke-dasharray: 10 12;
+  animation: holo-ray-flow 1.4s linear infinite;
+}
+
+.ray-2 {
+  stroke: rgba(56, 189, 248, 0.35);
+  animation-duration: 1.7s;
+  animation-delay: -0.5s;
+}
+
+.ray-3 {
+  stroke: rgba(186, 230, 253, 0.28);
+  animation-duration: 2s;
+  animation-delay: -1s;
+}
+
+.doc-sheet {
+  fill: rgba(5, 37, 94, 0.94);
+  stroke: #38BDF8;
+  stroke-width: 1.25;
+  filter: drop-shadow(0 2px 6px rgba(0, 176, 240, 0.45));
+}
+
+.doc-sheet-alt {
+  fill: rgba(7, 47, 117, 0.95);
+  stroke: #BAE6FD;
+}
+
+.doc-header-bar {
+  fill: rgba(56, 189, 248, 0.35);
+}
+
+.doc-grid {
+  stroke: rgba(186, 230, 253, 0.38);
+  stroke-width: 0.9;
+}
+
+.doc-check {
+  stroke: #00E5FF;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.doc-line {
+  stroke: #BAE6FD;
+  stroke-width: 1.3;
+  stroke-linecap: round;
+}
+
+.doc-line-accent {
+  stroke: #38BDF8;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.doc-bar {
+  fill: #38BDF8;
+}
+
+.doc-bar-bright {
+  fill: #00E5FF;
+}
+
+.doc-trend {
+  stroke: #BAE6FD;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.code-card {
+  fill: rgba(0, 16, 46, 0.94);
+  stroke: #00E5FF;
+  stroke-width: 1.2;
+  filter: drop-shadow(0 0 8px rgba(0, 229, 255, 0.4));
+}
+
+.code-dot {
+  fill: #38BDF8;
+}
+
+.code-dot-alt {
+  fill: #BAE6FD;
+}
+
+.code-text {
+  fill: #00E5FF;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 6.2px;
+  font-weight: 700;
+}
+
+.code-text-dim {
+  fill: #BAE6FD;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 5.8px;
+  font-weight: 600;
+}
+
+.ai-chip {
+  fill: rgba(0, 28, 78, 0.94);
+  stroke: #38BDF8;
+  stroke-width: 1.1;
+  filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.5));
+}
+
+.ai-chip-alt {
+  stroke: #00E5FF;
+}
+
+.ai-chip-text {
+  fill: #E0F2FE;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 6.6px;
+  font-weight: 700;
+}
+
+.code-stream {
+  fill: #38BDF8;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 6.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.code-stream-dim {
+  fill: #BAE6FD;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 6.2px;
+  font-weight: 600;
+}
+
+.ai-spark {
+  fill: #00E5FF;
+  font-size: 10px;
+  filter: drop-shadow(0 0 6px #00E5FF);
+}
+
+.ai-spark-sm {
+  font-size: 7.5px;
+  fill: #BAE6FD;
+}
+
+/* Items Literally Burst Out of the Laptop Screen & Fan Out in Holographic Arc */
+.holo-item {
+  opacity: 0;
+  animation: holo-emit 3.4s cubic-bezier(0.16, 0.84, 0.36, 1) infinite;
+}
+
+.holo-1 { --sx: 18px; --sy: 118px; --mx: 66px;  --my: 56px;  --ex: 92px;  --ey: -10px; --rot: -6deg; animation-duration: 3.1s; animation-delay: 0s; }
+.holo-2 { --sx: 20px; --sy: 120px; --mx: 106px; --my: 66px;  --ex: 152px; --ey: 4px;   --rot: 4deg;  animation-duration: 3.5s; animation-delay: 0.4s; }
+.holo-3 { --sx: 22px; --sy: 122px; --mx: 148px; --my: 58px;  --ex: 204px; --ey: -6px;  --rot: -3deg; animation-duration: 3.3s; animation-delay: 0.9s; }
+.holo-4 { --sx: 24px; --sy: 124px; --mx: 132px; --my: 88px;  --ex: 192px; --ey: 44px;  --rot: 5deg;  animation-duration: 3.8s; animation-delay: 1.4s; }
+.holo-5 { --sx: 16px; --sy: 116px; --mx: 78px;  --my: 38px;  --ex: 118px; --ey: -12px; --rot: -4deg; animation-duration: 2.9s; animation-delay: 0.7s; }
+.holo-6 { --sx: 24px; --sy: 122px; --mx: 112px; --my: 44px;  --ex: 168px; --ey: -8px;  --rot: 2deg;  animation-duration: 2.8s; animation-delay: 1.85s; }
+.holo-7 { --sx: 26px; --sy: 126px; --mx: 154px; --my: 96px;  --ex: 206px; --ey: 68px;  --rot: 3deg;  animation-duration: 3.4s; animation-delay: 2.25s; }
+.holo-8 { --sx: 22px; --sy: 124px; --mx: 186px; --my: 72px;  --ex: 236px; --ey: 18px;  --rot: -5deg; animation-duration: 3.6s; animation-delay: 2.65s; }
+.holo-9 { --sx: 18px; --sy: 120px; --mx: 96px;  --my: 72px;  --ex: 164px; --ey: 16px;  --rot: 8deg;  animation-duration: 2.6s; animation-delay: 0.2s; }
+
+.panel-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.metric-box {
+  padding: 11px 6px;
+  border-radius: var(--radius-sm);
+  background-color: rgba(0, 18, 51, 0.65);
+  border: 1px solid var(--border-subtle);
+  text-align: center;
+  transition: border-color 0.2s ease, transform 0.2s var(--ease-out);
+}
+
+.metric-box:hover {
+  border-color: var(--vw-led);
+  transform: translateY(-2px);
+}
+
+.metric-code {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: var(--accent-strong);
+  letter-spacing: 0.04em;
+}
+
+.metric-label {
+  display: block;
+  margin-top: 4px;
+  font-size: clamp(0.66rem, 0.85vw, 0.72rem);
+  line-height: 1.28;
+  color: var(--text-secondary);
+}
+
+.panel-checklist {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.panel-checklist li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: clamp(0.79rem, 1vw, 0.86rem);
+  color: var(--text-secondary);
+  line-height: 1.38;
+}
+
+.check-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--vw-led);
+  flex-shrink: 0;
+  box-shadow: 0 0 8px rgba(56, 189, 248, 0.7);
+}
+
+.panel-footer {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: nowrap;
+}
+
+.panel-route {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+}
+
+.panel-route-text {
+  font-size: clamp(0.73rem, 0.98vw, 0.82rem);
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.panel-route-text strong {
+  color: var(--vw-led);
+}
+
+.panel-cert-pill {
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background-color: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  font-family: var(--font-display);
+  font-size: clamp(0.65rem, 0.85vw, 0.72rem);
+  font-weight: 700;
+  color: var(--vw-ice);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.pulse-ring {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--vw-led);
+  box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.26);
+  flex-shrink: 0;
+  animation: pulse-glow 1.9s ease-in-out infinite;
+}
+
+/* ==========================================================================
+   About Section
+   ========================================================================== */
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.about-narrative {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.about-narrative .lead-text {
+  font-size: clamp(1.12rem, 2vw, 1.26rem);
+  line-height: 1.7;
+  color: var(--text-primary);
+}
+
+.about-narrative p {
+  font-size: 0.98rem;
+  line-height: 1.75;
+}
+
+.about-narrative strong {
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+.about-highlights {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.highlight-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 18px;
+  border-radius: var(--radius-md);
+  background-color: var(--surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.22s var(--ease-out), border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.highlight-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--vw-led);
+  box-shadow: var(--shadow-md);
+}
+
+.highlight-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background-color: var(--accent-soft);
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.highlight-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.highlight-card h3 {
+  font-size: 1.04rem;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+.highlight-card p {
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+/* ==========================================================================
+   Pillars Section
+   ========================================================================== */
+
+.pillars-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+.pillar-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 26px;
+  border-radius: var(--radius-md);
+  background-color: var(--surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  transition: transform 0.25s var(--ease-out), border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.pillar-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #0066CC, #38BDF8, #BAE6FD);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s var(--ease-out);
+}
+
+.pillar-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--vw-led);
+  box-shadow: var(--shadow-md);
+}
+
+.pillar-card:hover::before {
+  transform: scaleX(1);
+}
+
+.pillar-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.pillar-icon {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(0, 176, 240, 0.22), rgba(0, 53, 128, 0.45));
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  color: var(--vw-led);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.35s var(--ease-out);
+}
+
+.pillar-card:hover .pillar-icon {
+  transform: rotate(12deg) scale(1.06);
+}
+
+.pillar-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.pillar-index {
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: var(--vw-chrome);
+  letter-spacing: 0.08em;
+}
+
+.pillar-tag {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+
+.pillar-title {
+  font-size: 1.24rem;
+  font-weight: 700;
+  line-height: 1.28;
+  margin-bottom: 12px;
+}
+
+.pillar-text {
+  font-size: 0.94rem;
+  line-height: 1.7;
+  margin-bottom: 20px;
+  flex: 1;
+}
+
+.pillar-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.pillar-tags li {
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  background-color: var(--surface-subtle);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.77rem;
+  font-weight: 500;
+  color: var(--vw-ice);
+}
+
+/* ==========================================================================
+   Experience Timeline Section (VW Mechanical Gear Checkpoints)
+   ========================================================================== */
+
+.experience-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.experience-banner {
+  position: relative;
+  padding: 26px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, #002D72 0%, #0047A8 55%, #001F54 100%);
+  border: 1px solid var(--border-strong);
+  color: #FFFFFF;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  align-items: center;
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+
+.experience-banner::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #00B0F0, #BAE6FD, transparent);
+}
+
+.exp-badge {
+  display: inline-flex;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  background-color: rgba(0, 176, 240, 0.22);
+  border: 1px solid rgba(186, 230, 253, 0.45);
+  color: #E0F2FE;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.exp-role {
+  color: #FFFFFF;
+  font-size: clamp(1.24rem, 2.5vw, 1.6rem);
+  font-weight: 700;
+  line-height: 1.24;
+}
+
+.exp-summary {
+  margin-top: 10px;
+  color: rgba(241, 246, 252, 0.9);
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+
+.experience-impact-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.impact-pill {
+  padding: 13px 15px;
+  border-radius: var(--radius-sm);
+  background-color: rgba(0, 18, 51, 0.45);
+  border: 1px solid rgba(125, 211, 252, 0.32);
+}
+
+.impact-label {
+  display: block;
+  font-size: 0.71rem;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: #7DD3FC;
+  font-weight: 700;
+}
+
+.impact-pill strong {
+  display: block;
+  margin-top: 3px;
+  font-size: 0.9rem;
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+/* Vertical Mechanical Route Timeline */
+.timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding-left: 34px;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  top: 12px;
+  bottom: 12px;
+  left: 11px;
+  width: 3px;
+  background: linear-gradient(180deg, #38BDF8, #0066CC, rgba(56, 189, 248, 0.25));
+  border-radius: 3px;
+}
+
+.timeline-item {
+  position: relative;
+}
+
+.timeline-marker {
+  position: absolute;
+  left: -34px;
+  top: 20px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: var(--bg-alt);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.marker-gear {
+  width: 22px;
+  height: 22px;
+  color: var(--vw-led);
+  filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.55));
+}
+
+.timeline-card {
+  padding: 22px;
+  border-radius: var(--radius-md);
+  background-color: var(--surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.22s ease, transform 0.22s var(--ease-out), box-shadow 0.22s ease;
+}
+
+.timeline-card:hover {
+  border-color: var(--vw-led);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.timeline-scope {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+.timeline-head h4 {
+  font-size: 1.14rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.timeline-card p {
+  font-size: 0.94rem;
+  line-height: 1.7;
+}
+
+.timeline-impact {
+  margin-top: 14px;
+  padding: 11px 14px;
+  border-radius: var(--radius-sm);
+  background-color: var(--surface-subtle);
+  border-left: 3px solid var(--vw-led);
+  font-size: 0.87rem;
+  color: var(--text-secondary);
+}
+
+.timeline-impact strong {
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   Education & Certifications Section
+   ========================================================================== */
+
+.credentials-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+.credential-card {
+  display: flex;
+  flex-direction: column;
+  padding: 26px;
+  border-radius: var(--radius-md);
+  background-color: var(--surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.24s var(--ease-out), border-color 0.24s ease, box-shadow 0.24s ease;
+}
+
+.credential-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--vw-led);
+  box-shadow: var(--shadow-md);
+}
+
+.credential-featured {
+  border-color: var(--accent-border);
+  background: linear-gradient(180deg, #072B6B 0%, #041F50 100%);
+}
+
+.credential-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.credential-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background-color: var(--accent-soft);
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.credential-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.credential-status {
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.status-progress {
+  background-color: var(--surface-subtle);
+  border: 1px solid var(--border-strong);
+  color: var(--vw-ice);
+}
+
+.status-active {
+  background-color: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  color: var(--accent-strong);
+}
+
+.credential-category {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--text-muted);
+}
+
+.credential-title {
+  margin-top: 6px;
+  font-size: 1.32rem;
+  font-weight: 700;
+}
+
+.credential-subtitle {
+  margin-top: 4px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.credential-text {
+  margin-top: 14px;
+  font-size: 0.94rem;
+  line-height: 1.7;
+}
+
+.credential-list {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.credential-list li {
+  position: relative;
+  padding-left: 16px;
+  font-size: 0.89rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.credential-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--vw-led);
+}
+
+.credential-list strong {
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   Contact Section
+   ========================================================================== */
+
+.contact-card {
+  position: relative;
+  padding: 30px 22px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(155deg, #072B6B 0%, #041D4C 100%);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-md);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+  align-items: center;
+  overflow: hidden;
+}
+
+.contact-title {
+  font-size: clamp(1.68rem, 3.5vw, 2.32rem);
+  font-weight: 700;
+  line-height: 1.18;
+}
+
+.contact-title span[data-visitor-first] {
+  color: #38BDF8;
+}
+
+.contact-description {
+  margin-top: 14px;
+  font-size: clamp(1.04rem, 1.65vw, 1.15rem);
+  line-height: 1.72;
+  max-width: 54ch;
+}
+
+.contact-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.contact-channel {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 15px 16px;
+  border-radius: var(--radius-md);
+  background-color: rgba(0, 18, 51, 0.72);
+  border: 1px solid var(--border-subtle);
+  transition: border-color 0.22s ease, transform 0.22s var(--ease-out);
+  min-width: 0;
+}
+
+a.contact-channel:hover {
+  border-color: var(--vw-led);
+  transform: translateY(-2px);
+}
+
+.contact-channel-whatsapp {
+  border-color: rgba(37, 211, 102, 0.34);
+}
+
+a.contact-channel-whatsapp:hover {
+  border-color: #25D366;
+  box-shadow: 0 8px 22px -10px rgba(37, 211, 102, 0.45);
+}
+
+.channel-icon-whatsapp {
+  background-color: rgba(37, 211, 102, 0.16);
+  color: #4ADE80;
+}
+
+a.contact-channel-whatsapp:hover .channel-arrow {
+  color: #4ADE80;
+}
+
+.contact-channel-email {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.contact-channel-email:hover {
+  border-color: var(--vw-led);
+}
+
+.email-main-link {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  flex: 1;
+}
+
+.channel-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background-color: var(--accent-soft);
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.channel-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.channel-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+
+.channel-label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.channel-value {
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+
+.channel-sub {
+  margin-top: 2px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.channel-arrow {
+  color: var(--vw-chrome);
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.channel-arrow svg {
+  width: 18px;
+  height: 18px;
+}
+
+a.contact-channel:hover .channel-arrow {
+  color: var(--accent);
+  transform: translate(2px, -2px);
+}
+
+.copy-email-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 13px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background-color: var(--surface);
+  color: var(--text-primary);
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+  flex-shrink: 0;
+}
+
+.copy-email-btn:hover {
+  border-color: var(--vw-led);
+  color: var(--vw-led);
+}
+
+.copy-email-btn.is-copied {
+  border-color: var(--vw-led);
+  background-color: var(--accent-soft);
+  color: var(--vw-led);
+}
+
+.copy-email-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+
+.site-footer {
+  padding-block: 30px;
+  border-top: 1px solid var(--border-subtle);
+  background-color: var(--vw-midnight);
+}
+
+.footer-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.footer-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.footer-brand strong {
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  color: var(--text-primary);
+}
+
+.footer-brand span {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+}
+
+.footer-links a:hover {
+  color: var(--accent);
+}
+
+.back-to-top {
+  font-weight: 600;
+  color: var(--accent);
+}
+
+/* ==========================================================================
+   Subtle Scroll Reveal
+   ========================================================================== */
+
+.reveal {
+  opacity: 1;
+  transform: none;
+}
+
+.js-reveal .reveal {
+  opacity: 0;
+  transform: translateY(20px) scale(0.98);
+  transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out);
+}
+
+.js-reveal .reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* ==========================================================================
+   Keyframes (Fuscas, Boxer Engine Pistons, Crankshaft, Sparks, Parts, Road)
+   ========================================================================== */
+
+@keyframes drive-right {
+  0% {
+    transform: translate3d(-150px, 0, 0);
+  }
+  100% {
+    transform: translate3d(calc(100vw + 150px), 0, 0);
+  }
+}
+
+@keyframes drive-left {
+  0% {
+    transform: translate3d(calc(100vw + 150px), 0, 0);
+  }
+  100% {
+    transform: translate3d(-150px, 0, 0);
+  }
+}
+
+@keyframes fusca-bounce {
+  0% {
+    transform: translateY(0px);
+  }
+  100% {
+    transform: translateY(-2.5px);
+  }
+}
+
+@keyframes fusca-bounce-reverse {
+  0% {
+    transform: scaleX(-1) translateY(0px);
+  }
+  100% {
+    transform: scaleX(-1) translateY(-2.5px);
+  }
+}
+
+@keyframes wheel-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes fusca-puff {
+  0% {
+    opacity: 0.8;
+    transform: translate(0, 0) scale(0.75);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-15px, -7px) scale(1.6);
+  }
+}
+
+@keyframes road-scroll {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: -56px 0;
+  }
+}
+
+@keyframes vw-lightbar-flow {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes tsi-stroke {
+  0% {
+    transform: translateY(-9px);
+  }
+  100% {
+    transform: translateY(10px);
+  }
+}
+
+@keyframes tsi-fire {
+  0%, 6% {
+    opacity: 0.95;
+  }
+  18%, 100% {
+    opacity: 0;
+  }
+}
+
+@keyframes bip-bob {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-4px) scale(1.05);
+  }
+}
+
+@keyframes part-float {
+  0% {
+    transform: translateY(0) rotate(-8deg);
+  }
+  100% {
+    transform: translateY(-12px) rotate(8deg);
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.28);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 0 7px rgba(56, 189, 248, 0.08);
+    transform: scale(1.14);
+  }
+}
+
+@keyframes speed-streak {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.7;
+  }
+  80% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translate3d(calc(100vw + 340px), 0, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes btn-sheen {
+  0%, 62% {
+    left: -120%;
+  }
+  100% {
+    left: 165%;
+  }
+}
+
+@keyframes fusca-wheelie {
+  0% {
+    transform: translateY(0) rotate(0deg);
+  }
+  35% {
+    transform: translateY(-9px) rotate(-10deg) scale(1.06);
+  }
+  70% {
+    transform: translateY(-2px) rotate(3deg);
+  }
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+}
+
+@keyframes fusca-wheelie-reverse {
+  0% {
+    transform: scaleX(-1) translateY(0) rotate(0deg);
+  }
+  35% {
+    transform: scaleX(-1) translateY(-9px) rotate(-10deg) scale(1.06);
+  }
+  70% {
+    transform: scaleX(-1) translateY(-2px) rotate(3deg);
+  }
+  100% {
+    transform: scaleX(-1) translateY(0) rotate(0deg);
+  }
+}
+
+@keyframes spark-fly {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--tx), var(--ty)) scale(0.2);
+  }
+}
+
+@keyframes holo-emit {
+  0% {
+    opacity: 0;
+    transform: translate(var(--sx), var(--sy)) scale(0.24) rotate(0deg);
+  }
+  16% {
+    opacity: 1;
+    transform: translate(calc(var(--sx) + (var(--mx) - var(--sx)) * 0.45), calc(var(--sy) + (var(--my) - var(--sy)) * 0.45)) scale(0.85) rotate(calc(var(--rot) * 0.5));
+  }
+  58% {
+    opacity: 0.96;
+    transform: translate(var(--mx), var(--my)) scale(1.04) rotate(var(--rot));
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--ex), var(--ey)) scale(0.84) rotate(calc(var(--rot) * 1.3));
+  }
+}
+
+@keyframes holo-beam-pulse {
+  0% {
+    opacity: 0.65;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes holo-ray-flow {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -44;
+  }
+}
+
+@keyframes engine-tremor-soft {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(0.7px, -0.6px); }
+  50% { transform: translate(-0.7px, 0.6px); }
+  75% { transform: translate(0.6px, 0.5px); }
+  100% { transform: translate(0, 0); }
+}
+
+/* Keep background gate engine pistons & turbo gently animated via CSS */
+.gate-bg-engine .tsi-piston-a {
+  animation: tsi-stroke 0.65s ease-in-out infinite alternate;
+}
+
+.gate-bg-engine .tsi-piston-b {
+  animation: tsi-stroke 0.65s ease-in-out infinite alternate-reverse;
+}
+
+.gate-bg-engine .turbo-impeller {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: wheel-spin 0.5s linear infinite;
+}
+
+@keyframes nitro-streak-fly {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(520px, 0, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes nitro-flame-flicker {
+  0% {
+    transform: scaleX(0.92) scaleY(0.9);
+  }
+  100% {
+    transform: scaleX(1.14) scaleY(1.08);
+  }
+}
+
+@keyframes engine-tremor-hard {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  20% { transform: translate(1.6px, -1.2px) rotate(0.45deg); }
+  40% { transform: translate(-1.6px, 1.3px) rotate(-0.45deg); }
+  60% { transform: translate(1.4px, 1.1px) rotate(0.35deg); }
+  80% { transform: translate(-1.3px, -1.2px) rotate(-0.35deg); }
+  100% { transform: translate(0, 0) rotate(0deg); }
+}
+
+/* ==========================================================================
+   Responsive Breakpoints (Mobile-First + Small Mobile Safeguards)
+   ========================================================================== */
+
+/* Compact phones (< 480px): keep every label readable with zero clipping */
+@media (max-width: 479px) {
+  .header-inner {
+    gap: 8px;
+  }
+
+  .brand {
+    gap: 8px;
+  }
+
+  .brand-mark {
+    width: 34px;
+    height: 34px;
+  }
+
+  .brand-name {
+    font-size: 0.88rem;
+  }
+
+  .brand-role {
+    font-size: 0.63rem;
+  }
+
+  .visitor-chip {
+    height: 32px;
+    padding: 0 9px;
+    font-size: 0.74rem;
+    max-width: 118px;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.86rem;
+    padding: 8px 14px;
+    border-radius: var(--radius-md);
+  }
+
+  .hero-mascot {
+    height: 168px;
+  }
+
+  .mascot-docs-overlay {
+    left: 42%;
+    width: 58%;
+  }
+
+  .panel-card {
+    padding: 18px 16px;
+  }
+
+  .panel-avatar {
+    width: 52px;
+    height: 52px;
+  }
+
+  .panel-name,
+  .panel-headline {
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+  }
+
+  .cockpit-engine-bay {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .speedo-widget {
+    flex-direction: row;
+    justify-content: space-evenly;
+    gap: 10px;
+    padding: 8px 12px;
+  }
+
+  .panel-footer {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .panel-route-text {
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+  }
+
+  .belt-meshed-pair {
+    width: 44px;
+    height: 28px;
+  }
+}
+
+/* Short viewport safeguard so welcome gate never clips behind bottom traffic */
+@media (max-height: 700px) {
+  .welcome-gate {
+    align-items: flex-start;
+    padding-top: 24px;
+    padding-bottom: 112px;
+  }
+}
+
+/* Small tablets / large phones (>= 640px) */
+@media (min-width: 640px) {
+  .container {
+    padding-inline: 28px;
+  }
+
+  .gate-card {
+    padding: 36px 34px 0;
+  }
+
+  .gate-road {
+    margin: 26px -34px 0;
+  }
+
+  .gate-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .btn {
+    width: auto;
+  }
+
+  .gate-submit {
+    width: 100%;
+  }
+
+  .hero-badges {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .experience-impact-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .contact-card {
+    padding: 36px;
+  }
+}
+
+/* Tablets (>= 768px) */
+@media (min-width: 768px) {
+  .section {
+    padding-block: 84px;
+  }
+
+  .hero {
+    padding-block: 64px 0;
+  }
+
+  .highway-hero {
+    margin-top: 56px;
+  }
+
+  .highway-footer {
+    margin-bottom: -84px;
+  }
+
+  .pillars-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+  }
+
+  .credentials-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .timeline {
+    padding-left: 40px;
+    gap: 22px;
+  }
+
+  .timeline::before {
+    left: 12px;
+  }
+
+  .timeline-marker {
+    left: -40px;
+  }
+
+  .timeline-card {
+    padding: 26px 28px;
+  }
+
+  .footer-inner {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+/* Notebooks & Desktops (>= 1024px) */
+@media (min-width: 1024px) {
+  .belt-label {
+    white-space: nowrap;
+  }
+
+  .desktop-nav {
+    display: block;
+  }
+
+  .menu-toggle,
+  .mobile-drawer,
+  .mobile-backdrop {
+    display: none;
+  }
+
+  .section {
+    padding-block: 96px;
+  }
+
+  .hero {
+    padding-block: 78px 0;
+  }
+
+  .highway-hero {
+    margin-top: 64px;
+    height: 90px;
+  }
+
+  .highway-footer {
+    margin-bottom: -96px;
+  }
+
+  .fusca-cruiser {
+    width: 132px;
+    height: 52px;
+  }
+
+  .cruiser-secondary {
+    width: 100px;
+    height: 40px;
+  }
+
+  .hero-layout {
+    grid-template-columns: minmax(0, 1.08fr) minmax(395px, 0.96fr);
+    gap: 40px;
+  }
+
+  .about-grid {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+    gap: 44px;
+  }
+
+  .experience-banner {
+    grid-template-columns: minmax(0, 1.3fr) minmax(260px, 0.85fr);
+    padding: 32px 34px;
+    gap: 32px;
+  }
+
+  .experience-impact-list {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-card {
+    grid-template-columns: minmax(0, 1.1fr) minmax(340px, 0.9fr);
+    padding: 44px 48px;
+    gap: 44px;
+  }
+}
+
+/* Wide Desktops (>= 1280px) */
+@media (min-width: 1280px) {
+  .container {
+    padding-inline: 32px;
+  }
+
+  .hero-layout {
+    grid-template-columns: minmax(0, 1.12fr) minmax(430px, 0.94fr);
+    gap: 54px;
+  }
+
+  .panel-card {
+    padding: 26px;
+  }
+
+  .pillar-card,
+  .credential-card {
+    padding: 30px;
+  }
+}
+
+/* Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .fusca-cruiser {
+    animation: none !important;
+    left: 12%;
+    transform: none !important;
+  }
+
+  .cruiser-secondary {
+    display: none;
+  }
+
+  .cruiser-reverse {
+    left: 72%;
+  }
+
+  .js-reveal .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
